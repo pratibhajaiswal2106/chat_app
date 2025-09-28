@@ -1,0 +1,318 @@
+/* 🌐 General page */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; /* WhatsApp-like font stack */
+  background: #efeae2; /* Subtle chat background */
+  margin: 0;
+  padding: 20px; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 📌 Header */
+.header {
+  width: 100%;
+  max-width: 390px; /* Match phone frame */
+  background: #fff;
+  color: #800000; 
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e1e1e1;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.group-name {
+  margin: 0;
+  font-size: 16px; 
+  font-weight: 600; 
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.group-name::before {
+  content: "👥"; /* Group icon */
+  font-size: 18px;
+}
+
+/* 📅 Date below group name */
+.group-date {
+  font-size: 12px;
+  color: #667781;
+  margin-top: -4px;
+  font-weight: 400;
+}
+
+/* Align group name + date */
+.header > div:first-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+/* 👤 Anonymous button */
+.anon-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #667781; 
+  padding: 4px;
+  border-radius: 50%;
+  transition: background-color 0.2s; 
+}
+
+.anon-btn:hover {
+  background: #f0f0f0;
+}
+
+/* ✅ Online indicator override (maroon theme) */
+.header div[style*="color: #25D366"] {
+  color: #8B0000 !important; 
+}
+
+.header div[style*="background: #25D366"] {
+  background: #8B0000 !important; 
+}
+
+/* 💬 Chat box */
+.chat-box {
+  width: 100%;
+  max-width: 390px;
+  height: 500px;
+  overflow-y: auto;
+  padding: 16px; 
+  background: #efeae2; 
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px; 
+}
+
+/* 📨 Messages */
+.chat-message {
+  display: flex;
+  margin: 4px 0;
+  align-items: flex-end;
+}
+
+.chat-message.sender { justify-content: flex-end; }   /* My msgs → right */
+.chat-message.receiver { justify-content: flex-start; } /* Others → left */
+
+.chat-bubble {
+  padding: 8px 12px;
+  border-radius: 18px; 
+  font-size: 14px;
+  max-width: 70%; 
+  word-wrap: break-word;
+  position: relative;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1); 
+  line-height: 1.4; 
+}
+
+/* Sender bubble */
+.sender .chat-bubble {
+  background: #800000;
+  color: white;
+}
+
+/* Receiver bubble */
+.receiver .chat-bubble {
+  background: #fff;
+  color: #000;
+  border-bottom-left-radius: 4px; 
+}
+
+/* ⏰ Timestamp + ✔✔ ticks */
+.timestamp {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-left: 6px;
+  align-self: flex-end;
+  margin-top: 4px;
+}
+.receiver .timestamp { color: #667781; }
+
+.ticks {
+  font-size: 12px;
+  margin-left: 4px;
+  color: #92a1ab; 
+}
+.ticks.seen { color: #4fc3f7; }
+
+/* ⌨️ Input area */
+.input-area {
+  width: 100%;
+  max-width: 390px;
+  display: flex;
+  padding: 8px 16px;
+  border-top: 1px solid #e1e1e1;
+  background: #fff;
+  align-items: center;
+  box-shadow: 0 -1px 3px rgba(0, 0, 0, 0.1); 
+}
+
+.input-area input {
+  flex: 1;
+  padding: 10px 16px;
+  font-size: 14px;
+  border: none; 
+  border-radius: 21px; 
+  outline: none;
+  background: #f0f0f0; 
+  margin-right: 8px;
+  max-height: 42px; 
+}
+
+.input-area input::placeholder { color: #667781; }
+
+.send-btn {
+  background: #800000;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s; 
+}
+.send-btn:hover { background: #660000; }
+.send-btn::before { content: "➤"; }
+
+/* 👻 Anonymous notice */
+.anon-notice {
+  width: 100%;
+  max-width: 390px;
+  text-align: center;
+  font-size: 12px;
+  color: #667781;
+  margin: 8px 0;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+}
+
+/* 📱 Phone frame */
+.app-frame,
+.phone-frame {
+  width: 390px;  
+  height: 844px; 
+  margin: 20px auto;
+  border: 8px solid #333; 
+  border-radius: 40px; 
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #000; 
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); 
+  position: relative;
+  transition: transform 0.3s ease; 
+}
+
+/* Speaker slot (top bar) */
+.app-frame::before,
+.phone-frame::before {
+  content: "";
+  position: absolute;
+  top: 8px; 
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 5px;
+  background: #333;
+  border-radius: 10px; 
+}
+
+/* 🔍 Zoom classes */
+.phone-frame.zoom-in {
+  transform: scale(1.2); 
+  margin: 40px auto; 
+  z-index: 100;
+}
+.phone-frame.zoom-out {
+  transform: scale(0.8); 
+  margin: 40px auto; 
+}
+
+/* 🔘 Zoom buttons */
+.zoom-btn {
+  position: fixed;
+  top: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+  cursor: pointer;
+  margin: 10px;
+  z-index: 50;
+  transition: background 0.2s;
+}
+.zoom-btn:hover { background: rgba(0, 0, 0, 0.8); }
+.zoom-in-btn { right: 20px; }
+.zoom-out-btn { right: 70px; }
+
+/* Reset margins */
+.header,
+.chat-box,
+.input-area {
+  margin: 0; 
+}
+
+/* 📶 Status Bar */
+.status-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 12px;
+  background: linear-gradient(to bottom, #f8f9fa, #fff);
+  font-size: 12px;
+  border-bottom: 1px solid #ddd;
+  color: #000;
+}
+
+.status-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-time { font-weight: 500; }
+
+.status-icons {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.status-icons .icon {
+  width: 16px;
+  height: 16px;
+  fill: #000;
+  opacity: 0.7;
+}
+
+.status-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+}
+
+/* Battery color override */
+.status-icons svg:last-child rect:first-of-type {
+  fill: #800000 !important;
+  opacity: 0.7;
+}
